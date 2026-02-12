@@ -1,0 +1,58 @@
+.spells-container {
+  max-width: 800px;
+  margin: 32px auto;
+  padding: 24px;
+  background: #241f1f;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.spells-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #2d2d2d;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.spells-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+}
+
+.spell-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  padding: 20px 28px;
+  min-width: 220px;
+  max-width: 320px;
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.spell-name {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #4b2e83;
+  margin-bottom: 8px;
+}
+
+.spell-description {
+  font-size: 1.05rem;
+  color: #333;
+  margin: 0;
+}
+
+.spells-loading,
+.spells-error,
+.spells-empty {
+  text-align: center;
+  color: #b00;
+  font-size: 1.1rem;
+  margin-top: 32px;
+}
