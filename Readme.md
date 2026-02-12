@@ -1,18 +1,16 @@
+# React + Vite
 
-**Assignment For Week 7**
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-API: https://github.com/fedeperin/potterapi
-Assignment Details : Create an interactive Harry Potter wiki using react-query and incorporate all caching mechanisms that are exposed by the react-query. Use thunk when required. The application should be styled properly. 
+Currently, two official plugins are available:
 
-Requirements: 
-1. Create 4 separate pages with following api interactions: 
-	1. Use Redux and thunk to get the data and cache it for the following pages: 
-		1. Books
-		2. Spells
-			1. Paginate the Spells Page 
-	2. Use react query to get the data and cache it for the following pages: 
-		1. Characters 
-		2. Houses
-			1. Create a button on this page to invalidate the query
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-Deadline: 6:00 PM, 13th Feb, 2026 
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.

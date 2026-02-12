@@ -1,0 +1,55 @@
+.book-card {
+	display: flex;
+	flex-direction: row;
+	align-items: flex-start;
+	background: #fff;
+	border-radius: 16px;
+	box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+	padding: 24px;
+	margin: 32px auto;
+	max-width: 700px;
+	gap: 32px;
+}
+
+.book-cover {
+	width: 180px;
+	height: 260px;
+	object-fit: cover;
+	border-radius: 12px;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.book-info {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.book-title {
+	font-size: 2rem;
+	font-weight: 700;
+	margin: 0 0 4px 0;
+	color: #2d2d2d;
+}
+
+.book-original-title {
+	font-size: 1.1rem;
+	font-weight: 400;
+	color: #666;
+	margin: 0 0 8px 0;
+}
+
+.book-release-date,
+.book-pages {
+	font-size: 1rem;
+	color: #444;
+	margin: 0;
+}
+
+.book-description {
+	font-size: 1.05rem;
+	color: #333;
+	margin-top: 12px;
+	line-height: 1.6;
+}
