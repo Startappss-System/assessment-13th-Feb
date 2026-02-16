@@ -1,18 +1,74 @@
+# 🧙‍♂️ Harry Potter Explorer App
 
-**Assignment For Week 7**
+A modern React application that explores the magical world of Harry Potter using public APIs.  
+The project demonstrates state management, API integration, caching strategies, pagination, and clean UI design.
 
-API: https://github.com/fedeperin/potterapi
-Assignment Details : Create an interactive Harry Potter wiki using react-query and incorporate all caching mechanisms that are exposed by the react-query. Use thunk when required. The application should be styled properly. 
+---
 
-Requirements: 
-1. Create 4 separate pages with following api interactions: 
-	1. Use Redux and thunk to get the data and cache it for the following pages: 
-		1. Books
-		2. Spells
-			1. Paginate the Spells Page 
-	2. Use react query to get the data and cache it for the following pages: 
-		1. Characters 
-		2. Houses
-			1. Create a button on this page to invalidate the query
+## 🚀 Features
 
-Deadline: 6:00 PM, 13th Feb, 2026 
+- 📚 View all Harry Potter Books
+- ✨ Browse Spells with Pagination
+- 👤 Explore Characters (React Query caching)
+- 🏰 View Hogwarts Houses
+- ⚡ Manual Cache Invalidation (React Query)
+- 🧠 Smart Data Caching (Redux & React Query)
+- 📱 Fully Responsive UI
+
+---
+
+## 🛠️ Tech Stack
+
+- React.js
+- Redux Toolkit
+- React Query
+- React Router DOM
+- Axios
+- CSS (Custom Design System)
+- React Icons
+
+---
+
+## 📦 State Management Strategy
+
+### 🔹 Books & Spells
+- Managed using **Redux Toolkit**
+- Custom caching logic implemented
+- Pagination with page-level caching
+- Avoids unnecessary API calls
+
+### 🔹 Characters & Houses
+- Managed using **React Query**
+- `staleTime` and `cacheTime` implemented
+- Manual cache invalidation supported
+
+---
+
+## 🖼️ UI Screenshots
+
+### 📚 Books Page
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/bf2a5218-a030-4ae4-a819-b874b54ac4e1" />
+
+
+### ✨ Spells Page
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/95c3d187-9e0b-4016-860d-763183bd3263" />
+
+
+### 👤 Characters Page
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/e5013e67-5bb1-46da-b09f-d8670e2a6990" />
+
+
+### 🏰 Houses Page
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/a8379253-02f8-4e89-a453-cb8dd460e959" />
+
+
+---
+
+## ⚙️ Installation
+
+### 1️⃣ Clone the repository
+
+```bash
+git clone https://github.com/jainpalash3011/Assesment-13-feb.git
+
+
