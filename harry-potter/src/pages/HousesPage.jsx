@@ -4,7 +4,7 @@ import axios from 'axios';
 import LoadingSpinner from '../components/LoadingSpinner';
 import { FiRefreshCw } from "react-icons/fi";
 
-
+// API function separated for clarity and reuse
 const fetchHouses = async () => {
   const response = await axios.get('https://potterapi-fedeperin.vercel.app/en/houses');
   return response.data;
@@ -12,6 +12,7 @@ const fetchHouses = async () => {
 
 function HousesPage() {
  
+  // Access React Query client for manual cache control
   const queryClient = useQueryClient();
   
   const { 
@@ -19,12 +20,12 @@ function HousesPage() {
     isLoading, 
     isError, 
     error,
-    dataUpdatedAt,  
+    dataUpdatedAt,  // Timestamp of last successful fetch
   } = useQuery({
     queryKey: ['houses'],
     queryFn: fetchHouses,
     staleTime: 5 * 60 * 1000,       
-    cacheTime: 10 * 60 * 1000,      
+    cacheTime: 10 * 60 * 1000,      // Cache persists for 10 minutes in memory
     refetchOnWindow: false,
   });
   
@@ -80,6 +81,7 @@ function HousesPage() {
             className={`house-card house-${house.name?.toLowerCase()}`}
           >
            
+           {/* Conditional emoji rendering based on house name */}
             <div className="house-emoji">
               {house.house === 'Gryffindor' && '🦁'}
               {house.house === 'Hufflepuff' && '🦡'}

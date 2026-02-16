@@ -13,21 +13,26 @@ function SpellsPage() {
 
   
   useEffect(() => {
+      // Fetch data only if current page is not already cached
+    // Prevents unnecessary API calls when navigating back to visited pages
     if (!cachedPages[currentPage]) {
       dispatch(fetchSpells(currentPage));
     }
   }, [dispatch, currentPage, cachedPages]);
 
+  // Move to next page (actual fetch decision handled in useEffect)
   const handleNextPage = () => {
     dispatch(setCurrentPage(currentPage + 1));
   };
 
+  // Prevent navigating below page 1
   const handlePreviousPage = () => {
     if (currentPage > 1) {
       dispatch(setCurrentPage(currentPage - 1));
     }
   };
 
+  // Allows direct navigation to a specific page (if needed in future UI)
   const goToPage = (pageNum) => {
     dispatch(setCurrentPage(pageNum));
   };

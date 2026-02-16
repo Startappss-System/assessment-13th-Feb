@@ -12,16 +12,18 @@ import './App.css';
 function App() {
   return (
     
+     // BrowserRouter enables client-side routing
     <BrowserRouter>
       <div className="app">
      
+       {/* Persistent navigation across all routes */}
         <Navbar />
         
      
         <main className="main-content">
          
           <Routes>
-           
+            {/* Default route redirects to.... */}
             <Route path="/" element={<Navigate to="/books" replace />} />
             
             
@@ -33,7 +35,7 @@ function App() {
 
             <Route path="/houses" element={<HousesPage />} />
             
-           
+              {/* Fallback route for undefined paths */}
             <Route path="*" element={
               <div className="error-container">
                 <h1>404 - Page Not Found</h1>

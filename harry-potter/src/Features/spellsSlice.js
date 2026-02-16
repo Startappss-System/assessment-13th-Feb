@@ -2,6 +2,9 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
 
+// Async thunk is used to fetch spells based on page number (pagination support)
+
+// Returns both spells data and page number for state synchronization
 export const fetchSpells = createAsyncThunk(
   "spells/fetchSpells",
   async (pageNumber) => {
@@ -17,11 +20,12 @@ export const fetchSpells = createAsyncThunk(
 );
 
 const initialState = {
-  spellsList: [],
+  spellsList: [],         // Stores spells for the current page
   loading: false,
-  error: null,
+  error: null,         // Stores API error message if request fails
   currentPage: 1,
-  cachedPages: {},
+  cachedPages: {},     // Caches spells data by page number to avoid refetching
+
 };
 
 const spellsSlice = createSlice({
@@ -29,6 +33,7 @@ const spellsSlice = createSlice({
   initialState,
 
   reducers: {
+     // If data for that page is already cached, reuse it instead of refetching
     setCurrentPage: (state, action) => {
       const page = action.payload;
       state.currentPage = page;
@@ -40,6 +45,7 @@ const spellsSlice = createSlice({
     },
   },
 
+  // Handles async thunk lifecycle (pending, fulfilled, rejected)
   extraReducers: (builder) => {
     builder
       .addCase(fetchSpells.pending, (state) => {

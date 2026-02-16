@@ -8,6 +8,7 @@ function BooksPage() {
   
    const dispatch = useDispatch();
   
+   // Select required state from Redux store
   const { booksList, loading, error, cachedTime } = useSelector(
     (state) => state.books
   );
@@ -15,7 +16,8 @@ function BooksPage() {
   
   useEffect(() => {
     
-    
+    // Refetch only if no cached data exists
+    // or cache is older than 5 minutes (300000 ms)
     const shouldFetch = !cachedTime || (Date.now() - cachedTime > 300000);
     
     if (shouldFetch) {
@@ -26,12 +28,12 @@ function BooksPage() {
   }, [dispatch, cachedTime]);
  
   
- 
+   // Show loading spinner while API request is in progress
   if (loading) {
     return <LoadingSpinner />;
   }
   
- 
+   // Display error UI if API request fails
     if (error) {
     return (
       <div className="error-container">
@@ -55,9 +57,11 @@ function BooksPage() {
       
    
     <div className="books-grid">
+         {/* Render book cards dynamically */}
         {booksList.map((book) => (
        <div key={book.id} className="book-card">
 
+  {/* Render cover only if available */}
         {book.cover && (
            <img 
                 src={book.cover} 
